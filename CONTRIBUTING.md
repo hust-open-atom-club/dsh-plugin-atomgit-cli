@@ -26,7 +26,10 @@ change, turn the rule off deliberately, push, and turn it back on.
    ```
 
 4. Open a pull request. CI runs the same checks on Node 20 and 22, installs `ag-cli`
-   and runs the audit; one review approval is required.
+   and runs the audit. Branch protection requires the `ci` check and resolved
+   conversations. A single maintainer cannot approve their own pull request, so while the
+   project has one maintainer the author posts a self-review (see pull request #1); raise
+   the required approvals to 1 once a second maintainer can review.
 5. Squash-merge when the checks are green.
 
 ## Testing the plugin in DSH
