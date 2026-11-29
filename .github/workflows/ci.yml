@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The live tests run real `ag-cli` commands that need no credentials
+      # (`version`, `schema`). A registry failure only downgrades them to skips.
+      - name: Install the AtomGit CLI
+        run: npm install --global @hust-open-atom-club/atomgit-cli@0.7.5 || echo "::warning::ag-cli install failed; live tests will be skipped"
+
+      - name: Check the bundle manifest
+        run: node scripts/check-bundle.mjs
+
+      # Fails when a newer ag-cli exposes a command path the classifier cannot
+      # read, which forces a review of the safety model instead of a silent gate.
+      - name: Audit the command classification
+        run: node scripts/audit-commands.mjs --fail-on-gaps
+
+      - name: Run tests
+        run: node --test test/
