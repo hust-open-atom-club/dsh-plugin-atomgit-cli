@@ -94,7 +94,7 @@ A different configured command never silently falls back to the bundled CLI.
 ## Development
 
 ```bash
-node --test test/                 # classification, argument validation, process limits, live CLI calls
+npm test                          # classification, argument validation, process limits, live CLI calls
 node scripts/check-bundle.mjs     # manifest, patch, locales, icon
 node scripts/audit-commands.mjs   # classify every command of the installed ag-cli
 ```

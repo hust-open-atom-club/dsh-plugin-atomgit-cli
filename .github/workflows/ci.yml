@@ -41,7 +41,7 @@ jobs:
         run: node scripts/audit-commands.mjs --fail-on-gaps
 
       - name: Run tests
-        run: node --test test/
+        run: npm test
 
   # One stable check name for branch protection: the matrix jobs above are
   # "test (20)" and "test (22)", which change whenever the matrix changes.
