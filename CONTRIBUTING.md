@@ -11,7 +11,7 @@ change, turn the rule off deliberately, push, and turn it back on.
 3. Run the checks locally:
 
    ```bash
-   node --test test/                     # 43 tests, live ag-cli calls skip when it is absent
+   node --test test/                     # classification, validation, limits, live ag-cli calls
    node scripts/check-bundle.mjs         # manifest, patch, locales, icon
    node scripts/audit-commands.mjs       # classify every command of the installed ag-cli
    ```

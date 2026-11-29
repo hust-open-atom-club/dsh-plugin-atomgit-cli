@@ -49,6 +49,9 @@ The CLI itself runs on the host, outside the session's file sandbox, and the acc
 `~/.config/ag-cli/token.json` — the same trust boundary as the `bash` tool. Use `allowMutations: false`
 if the profile should not reach AtomGit writes at all.
 
+`mutation: true` is an authorization claim recorded in the session, not a sandbox: once a session may
+write, the CLI acts with the token's own scopes. Give the token only the scopes this work needs.
+
 ## Configuration
 
 Set these on the `atomgit-cli` row of the bundle in the profile's `cordis.patch.yml`:
