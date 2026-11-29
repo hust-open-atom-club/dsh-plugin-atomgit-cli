@@ -42,3 +42,12 @@ jobs:
 
       - name: Run tests
         run: node --test test/
+
+  # One stable check name for branch protection: the matrix jobs above are
+  # "test (20)" and "test (22)", which change whenever the matrix changes.
+  ci:
+    name: ci
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "all matrix jobs passed"
