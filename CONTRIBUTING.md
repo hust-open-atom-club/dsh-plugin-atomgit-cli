@@ -4,6 +4,15 @@
 Direct pushes are rejected for everyone, administrators included. If you need an emergency
 change, turn the rule off deliberately, push, and turn it back on.
 
+## Repositories
+
+- **GitHub** — `hust-open-atom-club/dsh-plugin-atomgit-cli`: review, pull requests, and CI live here.
+- **AtomGit** — <https://atomgit.com/hust-open-atom-club/dsh-plugin-atomgit-cli>: mirrors `main`.
+  After a merge, push the merge commit with `git push atomgit main` (add the remote with
+  `git remote add atomgit https://atomgit.com/hust-open-atom-club/dsh-plugin-atomgit-cli.git`).
+  Git authenticates through `ag-cli`: either run `ag-cli auth setup-git` once, or pass
+  `-c credential.helper='!ag-cli auth git-credential'` on the push. Develop on GitHub only.
+
 ## Workflow
 
 1. Branch from `main` as `feat/…`, `fix/…`, `docs/…`, or `chore/…`.

@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli/actions/workflows/ci.yml)
 
+Development happens on [GitHub](https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli);
+[AtomGit](https://atomgit.com/hust-open-atom-club/dsh-plugin-atomgit-cli) mirrors `main`.
+
 Run [AtomGit](https://atomgit.com) from DeepSeek Harness. The bundle adds one model-facing
 tool, `atomgit`, that calls the locally installed [`ag-cli`](https://atomgit.com/hust-open-atom-club/atomgit-cli)
 command line, plus an `atomgit` skill with the command map, output conventions, and the rules
